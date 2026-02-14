@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Surprise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #ffe6ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+      padding-top: 30px;
+    }
+
+    h2, p, .proposal-box, .message-box {
+      font-family: 'Roboto Slab', serif;
+      font-weight: 700;
+      font-size: 26px;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: moveHeart linear infinite;
+      top: 100%;
+      border-radius: 5px 5px 0 0;
+      opacity: 0.8;
+    }
+
+    .heart:before, .heart:after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart:before { top: -10px; left: 0; }
+    .heart:after { top: 0; left: 10px; }
+
+    @keyframes moveHeart {
+      0% { transform: translateY(0) rotate(-45deg); }
+      100% { transform: translateY(-120vh) rotate(-45deg); }
+    }
+
+    .container {
+      max-width: 360px;
+      padding: 25px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 10;
+      margin-bottom: 40px;
+    }
+
+    button {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 16px 28px;
+      font-size: 18px;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 10px 0;
+      transition: transform 0.3s, background 0.3s;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+    }
+
+    button:hover {
+      background: #ff3358;
+      transform: scale(1.1);
+    }
+
+    button::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s ease, height 0.3s ease;
+      z-index: 0;
+    }
+
+    button:hover::after {
+      width: 200%;
+      height: 500%;
+    }
+
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 20;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .popup.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popup img {
+      display: none;
+      width: 80%;
+      max-width: 350px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      transform: scale(0.95);
+      animation: popIn 0.3s forwards;
+    }
+
+    .popup .message-box {
+      width: 100%;
+      max-width: 400px;
+      background: #ff4d6d;
+      border-radius: 20px;
+      padding: 40px;
+      box-sizing: border-box;
+      color: #fff;
+      font-size: 20px;
+      line-height: 1.8;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .popup .message-box .popup-buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .message-box .floating-heart {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: #fff0f5;
+      transform: rotate(-45deg);
+      animation: floatHeart linear infinite;
+      opacity: 0.8;
+    }
+
+    .message-box .floating-heart:before, .message-box .floating-heart:after {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: #fff0f5;
+      border-radius: 50%;
+    }
+    .message-box .floating-heart:before { top: -7.5px; left: 0; }
+    .message-box .floating-heart:after { top: 0; left: 7.5px; }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) rotate(-45deg); }
+      100% { transform: translateY(-80px) rotate(-45deg); }
+    }
+
+    @keyframes popIn { to { transform: scale(1); } }
+
+    .proposal-box {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(135deg, #ff9dcf, #ff4d6d);
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 0 0 40px rgba(255,77,109,0.8);
+      position: relative;
+      color: #fff;
+      text-align: center;
+      animation: pulseBox 1.5s infinite alternate;
+      overflow: hidden;
+      margin-top: 40px;
+      font-family: 'Roboto Slab', serif;
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    @keyframes pulseBox {
+      0% { transform: scale(1); box-shadow: 0 0 20px rgba(255,77,109,0.6); }
+      100% { transform: scale(1.05); box-shadow: 0 0 50px rgba(255,77,109,0.9); }
+    }
+
+    .proposal-box .hearts-animation {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .proposal-box .hearts-animation div {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #fff0f5;
+      transform: rotate(-45deg);
+      border-radius: 5px 5px 0 0;
+      animation: floatProposalHeart linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatProposalHeart {
+      0% { transform: translateY(0) rotate(-45deg); opacity: 0.7; }
+      100% { transform: translateY(-100px) rotate(-45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+<script>
+for(let i=0; i<30; i++){
+  let heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.animationDuration = (4 + Math.random()*6) + 's';
+  heart.style.width = (10 + Math.random()*20) + 'px';
+  heart.style.height = heart.style.width;
+  heart.style.background = `hsl(${Math.random()*360}, 80%, 60%)`;
+  document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+    <h2>Happy Valentine's Day ❤️</h2>
+    <p>Click the buttons to reveal surprises for Sheku 💕</p>
+
+    <button onclick="showContent('photo1.jpeg', '🌸 Love is composed of a single soul inhabiting two bodies.')">Surprise 1 🌸</button>
+    <button onclick="showContent('photo2.jpeg', '🌹 You are my today and all of my tomorrows.')">Surprise 2 🌹</button>
+    <button onclick="showContent('photo3.jpeg', '✨ Together is my favorite place to be.')">Surprise 3 ✨</button>
+</div>
+
+<div class="proposal-box">
+    Sheku, will you marry me? 💍
+    <div class="hearts-animation"></div>
+    <div class="popup-buttons">
+      <button onclick="proposalAnswer(true)">Yes</button>
+      <button onclick="proposalAnswer(false)">No</button>
+    </div>
+</div>
+
+<div id="popup" class="popup">
+    <img id="popupImg" src="" />
+    <div id="popupMessage" class="message-box"></div>
+</div>
+
+<script>
+function createFloatingHearts(box) {
+  for(let i=0; i<10; i++){
+    let fHeart = document.createElement('div');
+    fHeart.classList.add('floating-heart');
+    fHeart.style.left = Math.random() * 90 + '%';
+    fHeart.style.animationDuration = (2 + Math.random() * 3) + 's';
+    fHeart.style.width = fHeart.style.height = (10 + Math.random()*10) + 'px';
+    box.appendChild(fHeart);
+  }
+}
+
+function showContent(photo, quote) {
+  const popup = document.getElementById('popup');
+  const img = document.getElementById('popupImg');
+  const msg = document.getElementById('popupMessage');
+
+  img.style.display = 'block';
+  img.src = photo;
+  msg.textContent = quote;
+  msg.querySelectorAll('.floating-heart').forEach(e => e.remove());
+
+  popup.classList.add('show');
+}
+
+function proposalAnswer(answer) {
+  const popup = document.getElementById('popup');
+  const img = document.getElementById('popupImg');
+  const msg = document.getElementById('popupMessage');
+
+  img.style.display = 'none';
+
+  if(answer){
+    msg.innerHTML = 'YES! 💖 You just made me the happiest person alive! I can’t wait to spend forever with you, Sheku. Every moment with you is a dream, and now that dream is ours to share for a lifetime. I love you more than anything, and I promise to always make you smile!';
+  } else {
+    msg.innerHTML = 'Haha, Sheku… there’s really no escaping this one 😏❤️. You’re too amazing for me to let go! So, even if you say no, I’ll still love you endlessly, spoil you with all my little surprises, and keep stealing your heart every single day. Ready or not… you’re stuck with me! 😘';
+  }
+
+  msg.querySelectorAll('.floating-heart').forEach(e => e.remove());
+  createFloatingHearts(msg);
+  popup.classList.add('show');
+}
+
+document.getElementById('popup').addEventListener('click', function(e) {
+  if(e.target.id === 'popup') {
+    this.classList.remove('show');
+    document.querySelectorAll('.floating-heart').forEach(e => e.remove());
+  }
+});
+</script>
+</body>
+</html>
